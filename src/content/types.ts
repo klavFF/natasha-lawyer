@@ -20,6 +20,7 @@ export type StudyChapter = {
   deck: string
   sourceFile: string
   sourceLabel: string
+  group?: string
   sections: StudySection[]
   questions: StudyQuestion[]
 }

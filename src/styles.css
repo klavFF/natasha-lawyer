@@ -197,7 +197,8 @@ button {
   box-shadow: inset 2px 0 0 var(--brass);
 }
 
-.week-list li.week-group {
+.week-list li.week-group,
+.week-list li.material-block {
   display: block;
   padding-bottom: 6px;
 }
@@ -215,6 +216,33 @@ button {
 
 .week-materials .week-hit {
   padding-left: 18px;
+}
+
+.material-group,
+.card-group {
+  display: block;
+  margin: 16px 12px 6px 18px;
+  color: var(--brass);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.card-group {
+  margin: 8px 0 0;
+  list-style: none;
+}
+
+.material-block,
+.card-block {
+  list-style: none;
+}
+
+.card-block > .card-materials,
+.week-materials .week-materials {
+  padding: 0;
 }
 
 .week-hit {
@@ -428,6 +456,28 @@ button {
   text-transform: uppercase;
 }
 
+.view-notes .main {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  justify-items: center;
+  overflow: hidden;
+}
+
+.view-notes .stage {
+  width: min(1180px, 100%);
+  height: 100%;
+  min-height: 0;
+}
+
+.view-notes .sheet {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
 .sheet {
   width: min(1180px, calc(100% - 48px));
   min-width: 0;
@@ -502,6 +552,7 @@ button {
 
 .toc,
 .sources {
+  min-width: 0;
   padding: 28px 22px;
 }
 
@@ -595,6 +646,13 @@ button {
 .block ul {
   margin: 0;
   padding: 0 0 0 1.15em;
+}
+
+.block li,
+.block h2,
+.article h1,
+.deck {
+  overflow-wrap: break-word;
 }
 
 .block li + li {
@@ -1128,9 +1186,25 @@ button {
     background: transparent;
   }
 
-  .main {
+  .main,
+  .view-notes .main {
+    display: block;
     height: auto;
     overflow: visible;
+  }
+
+  .view-notes .stage {
+    width: auto;
+    height: auto;
+  }
+
+  .view-notes .sheet {
+    width: auto;
+    max-width: calc(100% - 16px);
+    height: auto;
+    margin: 16px auto 32px;
+    overflow: visible;
+    scrollbar-gutter: auto;
   }
 
   .overview {

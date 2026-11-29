@@ -1,4 +1,4 @@
-import { materialsFor } from '../content'
+import { materialGroups, materialsFor } from '../content'
 import { pad, weeks } from '../model'
 
 type OverviewProps = {
@@ -21,15 +21,22 @@ export function Overview({ onNotes, onQuiz }: OverviewProps) {
                   <span className="card-title">{title}</span>
                 </div>
                 <ul className="card-materials">
-                  {materials.map((material) => (
-                    <li key={material.id} className="card-material">
-                      <span>{material.title}</span>
-                      <button type="button" onClick={() => onNotes(week.id, material.id)}>
-                        Конспект
-                      </button>
-                      <button type="button" onClick={() => onQuiz(week.id, material.id)}>
-                        Тест
-                      </button>
+                  {materialGroups(week.id).map((group) => (
+                    <li key={group.label ?? 'plain'} className="card-block">
+                      {group.label ? <p className="card-group">{group.label}</p> : null}
+                      <ul className="card-materials">
+                        {group.items.map((material) => (
+                          <li key={material.id} className="card-material">
+                            <span>{material.title}</span>
+                            <button type="button" onClick={() => onNotes(week.id, material.id)}>
+                              Конспект
+                            </button>
+                            <button type="button" onClick={() => onQuiz(week.id, material.id)}>
+                              Тест
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
                     </li>
                   ))}
                 </ul>

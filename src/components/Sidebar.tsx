@@ -1,4 +1,4 @@
-import { materialsFor } from '../content'
+import { materialGroups, materialsFor } from '../content'
 import { pad, weeks, type View } from '../model'
 
 type SidebarProps = {
@@ -36,23 +36,30 @@ export function Sidebar({ view, weekId, materialId, onOverview, onNotes, onQuiz 
                     <span className="week-title">{week.title ?? materials[0].title}</span>
                   </div>
                   <ul className="week-materials">
-                    {materials.map((material) => {
-                      const current = open && material.id === materialId
-                      return (
-                        <li key={material.id} className={current ? 'is-active' : ''}>
-                          <button type="button" className="week-hit" onClick={() => onNotes(week.id, material.id)}>
-                            <span className="week-title">{material.title}</span>
-                          </button>
-                          <button
-                            type="button"
-                            className={`week-quiz ${current && view === 'quiz' ? 'is-on' : ''}`}
-                            onClick={() => onQuiz(week.id, material.id)}
-                          >
-                            Тест
-                          </button>
-                        </li>
-                      )
-                    })}
+                    {materialGroups(week.id).map((group) => (
+                      <li key={group.label ?? 'plain'} className="material-block">
+                        {group.label ? <p className="material-group">{group.label}</p> : null}
+                        <ul className="week-materials">
+                          {group.items.map((material) => {
+                            const current = open && material.id === materialId
+                            return (
+                              <li key={material.id} className={current ? 'is-active' : ''}>
+                                <button type="button" className="week-hit" onClick={() => onNotes(week.id, material.id)}>
+                                  <span className="week-title">{material.title}</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  className={`week-quiz ${current && view === 'quiz' ? 'is-on' : ''}`}
+                                  onClick={() => onQuiz(week.id, material.id)}
+                                >
+                                  Тест
+                                </button>
+                              </li>
+                            )
+                          })}
+                        </ul>
+                      </li>
+                    ))}
                   </ul>
                 </li>
               )
