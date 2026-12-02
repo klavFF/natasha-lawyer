@@ -5,8 +5,12 @@ import { ModeSwitch } from './ModeSwitch'
 
 type LiveQuizProps = {
   chapter: StudyChapter
+  questions?: StudyQuestion[]
+  partTitle?: string
   onOverview: () => void
   onNotes: () => void
+  onParts?: () => void
+  onFinished?: () => void
 }
 
 type Attempt = {
@@ -32,8 +36,9 @@ function shuffleChoices(question: StudyQuestion): StudyQuestion {
   }
 }
 
-export function LiveQuiz({ chapter, onOverview, onNotes }: LiveQuizProps) {
-  const [queue, setQueue] = useState(() => chapter.questions.map(shuffleChoices))
+export function LiveQuiz({ chapter, questions, partTitle, onOverview, onNotes, onParts, onFinished }: LiveQuizProps) {
+  const source = questions ?? chapter.questions
+  const [queue, setQueue] = useState(() => source.map(shuffleChoices))
   const [step, setStep] = useState(0)
   const [picked, setPicked] = useState<number | null>(null)
   const [revealed, setRevealed] = useState(false)
@@ -46,10 +51,8 @@ export function LiveQuiz({ chapter, onOverview, onNotes }: LiveQuizProps) {
 
   function restart(onlyWrong: boolean) {
     const wrongIds = new Set(wrong.map((item) => item.id))
-    const source = onlyWrong
-      ? chapter.questions.filter((item) => wrongIds.has(item.id))
-      : chapter.questions
-    setQueue(source.map(shuffleChoices))
+    const pool = onlyWrong ? source.filter((item) => wrongIds.has(item.id)) : source
+    setQueue(pool.map(shuffleChoices))
     setStep(0)
     setPicked(null)
     setRevealed(false)
@@ -69,6 +72,7 @@ export function LiveQuiz({ chapter, onOverview, onNotes }: LiveQuizProps) {
     if (step + 1 >= queue.length) {
       setLog(nextLog)
       setDone(true)
+      onFinished?.()
       return
     }
     setLog(nextLog)
@@ -80,10 +84,17 @@ export function LiveQuiz({ chapter, onOverview, onNotes }: LiveQuizProps) {
   return (
     <div className="quiz">
       <header className="quiz-top">
-        <button type="button" className="back dark" onClick={onOverview}>
-          Главная
-        </button>
-        <span className="quiz-kicker">{chapter.title}</span>
+        <span className="quiz-nav">
+          <button type="button" className="back dark" onClick={onOverview}>
+            Главная
+          </button>
+          {onParts ? (
+            <button type="button" className="back dark" onClick={onParts}>
+              К частям
+            </button>
+          ) : null}
+        </span>
+        <span className="quiz-kicker">{partTitle ? `${chapter.title} · ${partTitle}` : chapter.title}</span>
         <ModeSwitch mode="quiz" tone="dark" onNotes={onNotes} onQuiz={() => undefined} />
       </header>
 
@@ -96,6 +107,7 @@ export function LiveQuiz({ chapter, onOverview, onNotes }: LiveQuizProps) {
             questions={queue}
             onRetry={() => restart(false)}
             onWrong={() => restart(true)}
+            onParts={onParts}
           />
         ) : question ? (
           <section className="question-card" aria-label="Вопрос">
@@ -169,6 +181,7 @@ function Result({
   questions,
   onRetry,
   onWrong,
+  onParts,
 }: {
   total: number
   correctCount: number
@@ -176,6 +189,7 @@ function Result({
   questions: StudyQuestion[]
   onRetry: () => void
   onWrong: () => void
+  onParts?: () => void
 }) {
   const ratio = total === 0 ? 0 : correctCount / total
   const degrees = Math.round(ratio * 360)
@@ -245,6 +259,11 @@ function Result({
         {wrong.length > 0 ? (
           <button type="button" className="btn ghost" onClick={onWrong}>
             Только ошибки
+          </button>
+        ) : null}
+        {onParts ? (
+          <button type="button" className="btn ghost" onClick={onParts}>
+            К частям
           </button>
         ) : null}
       </div>

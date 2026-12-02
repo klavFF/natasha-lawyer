@@ -13,6 +13,13 @@ export type StudyQuestion = {
   article: string
 }
 
+export type QuizPart = {
+  id: string
+  title: string
+  from: number
+  to: number
+}
+
 export type StudyChapter = {
   id: string
   weekId: string
@@ -21,6 +28,7 @@ export type StudyChapter = {
   sourceFile: string
   sourceLabel: string
   group?: string
+  quizParts?: QuizPart[]
   sections: StudySection[]
   questions: StudyQuestion[]
 }
