@@ -8,6 +8,7 @@ import { law150 } from './law150'
 import { lease } from './lease'
 import { leaseBasics } from './leaseBasics'
 import { plenumLease } from './plenumLease'
+import { plenumRegistration } from './plenumRegistration'
 import { supplierRisks } from './supplierRisks'
 import type { StudyChapter } from './types'
 
@@ -26,6 +27,7 @@ const chapters: StudyChapter[] = [
   companiesLaw,
   decree1,
   law150,
+  plenumRegistration,
 ]
 
 export function materialsFor(weekId: string) {
