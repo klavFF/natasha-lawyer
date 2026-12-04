@@ -18,6 +18,7 @@ export type QuizPart = {
   title: string
   from: number
   to: number
+  pool?: 'extra' | 'more'
 }
 
 export type StudyChapter = {
@@ -28,7 +29,10 @@ export type StudyChapter = {
   sourceFile: string
   sourceLabel: string
   group?: string
+  folded?: boolean
   quizParts?: QuizPart[]
   sections: StudySection[]
   questions: StudyQuestion[]
+  extraQuestions?: StudyQuestion[]
+  moreQuestions?: StudyQuestion[]
 }

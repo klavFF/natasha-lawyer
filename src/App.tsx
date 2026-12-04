@@ -3,7 +3,7 @@ import { Quiz } from './components/Quiz'
 import { Notes } from './components/Notes'
 import { Overview } from './components/Overview'
 import { Sidebar } from './components/Sidebar'
-import { materialsFor } from './content'
+import { defaultMaterial, materialsFor } from './content'
 import { weeks, type View } from './model'
 
 type Route = {
@@ -35,7 +35,7 @@ function readRoute(): Route {
     return {
       view: parts[1],
       weekId: week.id,
-      materialId: materials[0]?.id ?? '',
+      materialId: defaultMaterial(week.id)?.id ?? '',
       quizPart: parts[1] === 'quiz' ? parts[2] ?? '' : '',
     }
   }
@@ -50,7 +50,7 @@ function writeRoute(view: View, weekId: string, materialId?: string, quizPart?: 
     }
     return
   }
-  const id = materialId || materialsFor(weekId)[0]?.id
+  const id = materialId || defaultMaterial(weekId)?.id
   const part = view === 'quiz' && quizPart ? `/${quizPart}` : ''
   const next = id ? `#/${weekId}/${id}/${view}${part}` : `#/${weekId}/${view}${part}`
   if (window.location.hash !== next) {

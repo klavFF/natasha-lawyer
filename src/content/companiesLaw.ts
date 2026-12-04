@@ -1,3 +1,5 @@
+import { companiesExtraQuestions } from './companiesLawExtra'
+import { companiesMoreQuestions } from './companiesLawMore'
 import type { StudyChapter } from './types'
 
 export const companiesLaw: StudyChapter = {
@@ -14,7 +16,11 @@ export const companiesLaw: StudyChapter = {
     { id: 'meeting', title: 'Органы и собрание', from: 33, to: 55 },
     { id: 'deals', title: 'Сделки, ревизия, документы, акции и выкуп', from: 56, to: 84 },
     { id: 'stake', title: 'Доля, выход и дополнительная ответственность', from: 85, to: 200 },
+    { id: 'extra', title: 'Дополнительные вопросы', from: 0, to: 0, pool: 'extra' },
+    { id: 'more', title: 'Ещё нормы', from: 0, to: 0, pool: 'more' },
   ],
+  extraQuestions: companiesExtraQuestions,
+  moreQuestions: companiesMoreQuestions,
   sections: [
     {
       id: 'general',

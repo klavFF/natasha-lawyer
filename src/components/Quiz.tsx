@@ -24,6 +24,8 @@ function articleNumber(article: string) {
 
 function questionsIn(chapter: StudyChapter, part: QuizPart | 'all') {
   if (part === 'all') return chapter.questions
+  if (part.pool === 'extra') return chapter.extraQuestions ?? []
+  if (part.pool === 'more') return chapter.moreQuestions ?? []
   return chapter.questions.filter((item) => {
     const number = articleNumber(item.article)
     return number >= part.from && number <= part.to
@@ -62,17 +64,20 @@ export function Quiz(props: QuizProps) {
   const chapter = materialFor(props.week.id, props.materialId)
   if (!chapter) return <MockQuiz {...props} />
 
-  const parts = chapter.quizParts
+  const parts = chapter.quizParts?.filter((item) => !item.pool)
+  const extraParts = chapter.quizParts?.filter((item) => item.pool) ?? []
   if (!parts || parts.length === 0) {
     return <LiveQuiz chapter={chapter} onOverview={props.onOverview} onNotes={props.onNotes} />
   }
 
-  const selected = props.quizPart === 'all' ? 'all' : parts.find((item) => item.id === props.quizPart)
+  const selected =
+    props.quizPart === 'all' ? 'all' : [...parts, ...extraParts].find((item) => item.id === props.quizPart)
   if (!selected) {
     return (
       <PartList
         chapter={chapter}
         parts={parts}
+        extraParts={extraParts}
         done={readDone(chapter.id)}
         onOverview={props.onOverview}
         onNotes={props.onNotes}
@@ -101,6 +106,7 @@ export function Quiz(props: QuizProps) {
 function PartList({
   chapter,
   parts,
+  extraParts,
   done,
   onOverview,
   onNotes,
@@ -108,6 +114,7 @@ function PartList({
 }: {
   chapter: StudyChapter
   parts: QuizPart[]
+  extraParts: QuizPart[]
   done: string[]
   onOverview: () => void
   onNotes: () => void
@@ -152,6 +159,22 @@ function PartList({
               </button>
             </li>
           </ol>
+          {extraParts.length > 0 ? (
+            <div className="part-extra">
+              <p className="part-extra-label">Дополнительно</p>
+              <p className="part-extra-note">Эти вопросы не входят в пять частей и не повторяют их. Блоки между собой тоже не повторяются.</p>
+              {extraParts.map((part, index) => (
+                <button key={part.id} type="button" className="part-row" onClick={() => onOpenPart(part.id)}>
+                  <span className="part-num">{index + 1}</span>
+                  <span className="part-title">{part.title}</span>
+                  <span className="part-meta">
+                    {done.includes(part.id) ? <span className="part-done">Пройдено</span> : null}
+                    <span>{questionsLabel(questionsIn(chapter, part).length)}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          ) : null}
         </section>
       </div>
     </div>

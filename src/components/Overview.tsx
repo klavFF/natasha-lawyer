@@ -14,6 +14,9 @@ export function Overview({ onNotes, onQuiz }: OverviewProps) {
           const materials = materialsFor(week.id)
           const title = week.title ?? materials[0]?.title ?? 'Тема не назначена'
           if (materials.length > 1) {
+            const visible = materialGroups(week.id)
+            const folded = materialGroups(week.id, true)
+            const foldedCount = folded.reduce((sum, group) => sum + group.items.length, 0)
             return (
               <article key={week.id} className="card card-stack">
                 <div className="card-open">
@@ -21,7 +24,7 @@ export function Overview({ onNotes, onQuiz }: OverviewProps) {
                   <span className="card-title">{title}</span>
                 </div>
                 <ul className="card-materials">
-                  {materialGroups(week.id).map((group) => (
+                  {visible.map((group) => (
                     <li key={group.label ?? 'plain'} className="card-block">
                       {group.label ? <p className="card-group">{group.label}</p> : null}
                       <ul className="card-materials">
@@ -40,6 +43,31 @@ export function Overview({ onNotes, onQuiz }: OverviewProps) {
                     </li>
                   ))}
                 </ul>
+                {foldedCount > 0 ? (
+                  <details className="shelf shelf-card">
+                    <summary className="shelf-summary">Остальные материалы · {foldedCount}</summary>
+                    <ul className="card-materials">
+                      {folded.map((group) => (
+                        <li key={group.label ?? 'plain'} className="card-block">
+                          {group.label ? <p className="card-group">{group.label}</p> : null}
+                          <ul className="card-materials">
+                            {group.items.map((material) => (
+                              <li key={material.id} className="card-material">
+                                <span>{material.title}</span>
+                                <button type="button" onClick={() => onNotes(week.id, material.id)}>
+                                  Конспект
+                                </button>
+                                <button type="button" onClick={() => onQuiz(week.id, material.id)}>
+                                  Тест
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                ) : null}
               </article>
             )
           }
