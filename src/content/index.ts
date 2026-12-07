@@ -1,6 +1,7 @@
 import { briefCompanies, briefPlenum } from './briefWeek3'
 import { buyerRisks } from './buyerRisks'
 import { chapter01 } from './chapter01'
+import { contractGeneral } from './contractGeneral'
 import { companiesLaw } from './companiesLaw'
 import { decree1 } from './decree1'
 import { eveningCompanies, eveningCore, eveningForms, eveningRegister } from './fourEvenings'
@@ -42,6 +43,7 @@ const chapters: StudyChapter[] = [
   decree1,
   law150,
   plenumRegistration,
+  contractGeneral,
 ].map((item) => (parked.has(item.id) ? { ...item, folded: true } : item))
 
 export function materialsFor(weekId: string) {
