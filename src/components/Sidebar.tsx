@@ -88,7 +88,7 @@ export function Sidebar({ view, weekId, materialId, onOverview, onNotes, onQuiz 
           {weeks.map((week) => {
             const materials = materialsFor(week.id)
             const open = week.id === weekId && view !== 'overview'
-            if (materials.length > 1) {
+            if (materials.length > 0) {
               const visible = materialGroups(week.id)
               const folded = materialGroups(week.id, true)
               const forceShelf = open && folded.some((group) => group.items.some((item) => item.id === materialId))

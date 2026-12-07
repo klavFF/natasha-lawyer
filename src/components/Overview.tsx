@@ -13,7 +13,7 @@ export function Overview({ onNotes, onQuiz }: OverviewProps) {
         {weeks.map((week) => {
           const materials = materialsFor(week.id)
           const title = week.title ?? materials[0]?.title ?? 'Тема не назначена'
-          if (materials.length > 1) {
+          if (materials.length > 0) {
             const visible = materialGroups(week.id)
             const folded = materialGroups(week.id, true)
             const foldedCount = folded.reduce((sum, group) => sum + group.items.length, 0)
