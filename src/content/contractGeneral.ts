@@ -1,4 +1,5 @@
 import type { StudyChapter } from './types'
+import { contractCoreQuestions } from './contractCore'
 
 export const contractGeneral: StudyChapter = {
   id: 'contract',
@@ -7,6 +8,11 @@ export const contractGeneral: StudyChapter = {
   deck: 'Главы 27–29 Гражданского кодекса: понятие и условия договора, заключение, изменение и расторжение. Статьи 390–423.',
   sourceFile: 'ГЛАВА 27-29.docx',
   sourceLabel: 'ГК, главы 27–29, статьи 390–423',
+  quizParts: [
+    { id: 'full', title: 'Полный тест', from: 390, to: 423 },
+    { id: 'core', title: 'Самое важное', from: 0, to: 0, pool: 'extra' },
+  ],
+  extraQuestions: contractCoreQuestions,
   sections: [
     {
       id: 'concept',

@@ -120,6 +120,9 @@ function PartList({
   onNotes: () => void
   onOpenPart: (partId: string) => void
 }) {
+  const paired = parts.length === 1 && extraParts.length > 0
+  const rows = paired ? [...extraParts, ...parts] : parts
+
   return (
     <div className="quiz">
       <header className="quiz-top">
@@ -131,13 +134,15 @@ function PartList({
       </header>
       <div className="quiz-frame">
         <section className="part-card" aria-label="Части теста">
-          <p className="eyebrow ink">Тест по частям</p>
+          <p className="eyebrow ink">{paired ? 'Тесты' : 'Тест по частям'}</p>
           <h1>{chapter.title}</h1>
           <p className="q-lead ink-lead">
-            {questionsLabel(chapter.questions.length)} разбиты на пять частей. Конспект при этом один.
+            {paired
+              ? 'Короткий тест по самому важному и полный тест по всем статьям. Конспект один.'
+              : `${questionsLabel(chapter.questions.length)} разбиты на пять частей. Конспект при этом один.`}
           </p>
           <ol className="part-list">
-            {parts.map((part, index) => (
+            {rows.map((part, index) => (
               <li key={part.id}>
                 <button type="button" className="part-row" onClick={() => onOpenPart(part.id)}>
                   <span className="part-num">{index + 1}</span>
@@ -149,17 +154,19 @@ function PartList({
                 </button>
               </li>
             ))}
-            <li>
-              <button type="button" className="part-row part-row-all" onClick={() => onOpenPart('all')}>
-                <span className="part-num">Все</span>
-                <span className="part-title">Все части подряд</span>
-                <span className="part-meta">
-                  <span>{questionsLabel(chapter.questions.length)}</span>
-                </span>
-              </button>
-            </li>
+            {paired ? null : (
+              <li>
+                <button type="button" className="part-row part-row-all" onClick={() => onOpenPart('all')}>
+                  <span className="part-num">Все</span>
+                  <span className="part-title">Все части подряд</span>
+                  <span className="part-meta">
+                    <span>{questionsLabel(chapter.questions.length)}</span>
+                  </span>
+                </button>
+              </li>
+            )}
           </ol>
-          {extraParts.length > 0 ? (
+          {!paired && extraParts.length > 0 ? (
             <div className="part-extra">
               <p className="part-extra-label">Дополнительно</p>
               <p className="part-extra-note">Эти вопросы не входят в пять частей и не повторяют их. Блоки между собой тоже не повторяются.</p>
