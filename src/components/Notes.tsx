@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { materialFor } from '../content'
+import { useMaterial } from '../content/useMaterial'
 import { noteSections, pad, type Week } from '../model'
+import { MaterialStatus } from './MaterialStatus'
 import { ModeSwitch } from './ModeSwitch'
 
 type NotesProps = {
@@ -53,7 +54,7 @@ function withArticles(text: string) {
 }
 
 export function Notes({ week, materialId, onOverview, onQuiz }: NotesProps) {
-  const chapter = materialFor(week.id, materialId)
+  const { info, chapter, phase, retry } = useMaterial(week.id, materialId)
   const sections = chapter?.sections ?? noteSections.map((section) => ({
     id: section.id,
     title: section.title,
@@ -128,6 +129,10 @@ export function Notes({ week, materialId, onOverview, onQuiz }: NotesProps) {
         document.getElementById(id)?.scrollIntoView({ behavior: 'auto', block: 'start' })
       })
     })
+  }
+
+  if (info && phase !== 'ready') {
+    return <MaterialStatus phase={phase === 'error' ? 'error' : 'loading'} onRetry={retry} />
   }
 
   return (

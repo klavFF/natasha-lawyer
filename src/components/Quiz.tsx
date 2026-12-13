@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { materialFor } from '../content'
+import { useMaterial } from '../content/useMaterial'
 import type { QuizPart, StudyChapter } from '../content/types'
 import { type Week } from '../model'
 import { LiveQuiz } from './LiveQuiz'
+import { MaterialStatus } from './MaterialStatus'
 import { ModeSwitch } from './ModeSwitch'
 
 type QuizProps = {
@@ -61,8 +62,11 @@ function questionsLabel(count: number) {
 }
 
 export function Quiz(props: QuizProps) {
-  const chapter = materialFor(props.week.id, props.materialId)
-  if (!chapter) return <MockQuiz {...props} />
+  const { info, chapter, phase, retry } = useMaterial(props.week.id, props.materialId)
+  if (!info) return <MockQuiz {...props} />
+  if (phase !== 'ready' || !chapter) {
+    return <MaterialStatus phase={phase === 'error' ? 'error' : 'loading'} onRetry={retry} />
+  }
 
   const parts = chapter.quizParts?.filter((item) => !item.pool)
   const extraParts = chapter.quizParts?.filter((item) => item.pool) ?? []

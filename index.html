@@ -6,15 +6,23 @@
     <meta name="theme-color" content="#10100e" />
     <title>Подготовка</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,600&family=Manrope:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #10100e;
+        color: #f3eee4;
+      }
+      #boot {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font: 15px/1.4 'Segoe UI', sans-serif;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><p id="boot">Загрузка</p></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

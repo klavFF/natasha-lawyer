@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
-import { materialGroups, materialsFor } from '../content'
-import type { StudyChapter } from '../content/types'
+import { materialGroups, materialsFor, type MaterialInfo } from '../content'
 import { pad, weeks, type View } from '../model'
 
 type SidebarProps = {
@@ -12,7 +11,7 @@ type SidebarProps = {
   onQuiz: (id: string, materialId?: string) => void
 }
 
-type Group = { label?: string; items: StudyChapter[] }
+type Group = { label?: string; items: MaterialInfo[] }
 
 function MaterialTree({
   weekId,
