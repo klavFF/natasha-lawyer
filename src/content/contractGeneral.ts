@@ -1,4 +1,5 @@
 import type { StudyChapter } from './types'
+import { contractCoreHardQuestions } from './contractCoreHard'
 import { contractCoreQuestions } from './contractCore'
 
 export const contractGeneral: StudyChapter = {
@@ -11,8 +12,10 @@ export const contractGeneral: StudyChapter = {
   quizParts: [
     { id: 'full', title: 'Полный тест', from: 390, to: 423 },
     { id: 'core', title: 'Самое важное', from: 0, to: 0, pool: 'extra' },
+    { id: 'core-hard', title: 'Самое важное, но посложнее', from: 0, to: 0, pool: 'more' },
   ],
   extraQuestions: contractCoreQuestions,
+  moreQuestions: contractCoreHardQuestions,
   sections: [
     {
       id: 'concept',

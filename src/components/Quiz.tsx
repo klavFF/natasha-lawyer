@@ -138,7 +138,9 @@ function PartList({
           <h1>{chapter.title}</h1>
           <p className="q-lead ink-lead">
             {paired
-              ? 'Короткий тест по самому важному и полный тест по всем статьям. Конспект один.'
+              ? extraParts.length > 1
+                ? 'Два коротких теста и полный тест по всем статьям. Конспект один.'
+                : 'Короткий тест по самому важному и полный тест по всем статьям. Конспект один.'
               : `${questionsLabel(chapter.questions.length)} разбиты на пять частей. Конспект при этом один.`}
           </p>
           <ol className="part-list">
