@@ -142,7 +142,13 @@ export function Notes({ week, materialId, onOverview, onQuiz }: NotesProps) {
         <button type="button" className="back" onClick={onOverview}>
           Главная
         </button>
-        <ModeSwitch mode="notes" tone="paper" onNotes={() => undefined} onQuiz={onQuiz} />
+        <ModeSwitch
+          mode="notes"
+          tone="paper"
+          onNotes={() => undefined}
+          onQuiz={onQuiz}
+          showQuiz={info?.hasQuiz !== false}
+        />
       </header>
 
       <nav

@@ -3,9 +3,10 @@ type ModeSwitchProps = {
   tone: 'paper' | 'dark'
   onNotes: () => void
   onQuiz: () => void
+  showQuiz?: boolean
 }
 
-export function ModeSwitch({ mode, tone, onNotes, onQuiz }: ModeSwitchProps) {
+export function ModeSwitch({ mode, tone, onNotes, onQuiz, showQuiz = true }: ModeSwitchProps) {
   return (
     <div className={`switch switch-${tone}`} role="tablist" aria-label="Режим">
       <button
@@ -17,15 +18,17 @@ export function ModeSwitch({ mode, tone, onNotes, onQuiz }: ModeSwitchProps) {
       >
         Конспект
       </button>
-      <button
-        type="button"
-        role="tab"
-        aria-selected={mode === 'quiz'}
-        className={mode === 'quiz' ? 'is-on' : ''}
-        onClick={onQuiz}
-      >
-        Тест
-      </button>
+      {showQuiz ? (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === 'quiz'}
+          className={mode === 'quiz' ? 'is-on' : ''}
+          onClick={onQuiz}
+        >
+          Тест
+        </button>
+      ) : null}
     </div>
   )
 }

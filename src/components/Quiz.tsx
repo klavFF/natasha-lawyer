@@ -27,6 +27,7 @@ function questionsIn(chapter: StudyChapter, part: QuizPart | 'all') {
   if (part === 'all') return chapter.questions
   if (part.pool === 'extra') return chapter.extraQuestions ?? []
   if (part.pool === 'more') return chapter.moreQuestions ?? []
+  if (part.pool === 'deep') return chapter.deepQuestions ?? []
   return chapter.questions.filter((item) => {
     const number = articleNumber(item.article)
     return number >= part.from && number <= part.to
@@ -69,6 +70,16 @@ export function Quiz(props: QuizProps) {
   }
 
   const parts = chapter.quizParts?.filter((item) => !item.pool)
+  if ((!parts || parts.length === 0) && chapter.questions.length === 0) {
+    return (
+      <div className="material-loading">
+        <p>У этого материала теста нет</p>
+        <button type="button" onClick={props.onNotes}>
+          К конспекту
+        </button>
+      </div>
+    )
+  }
   const extraParts = chapter.quizParts?.filter((item) => item.pool) ?? []
   if (!parts || parts.length === 0) {
     return <LiveQuiz chapter={chapter} onOverview={props.onOverview} onNotes={props.onNotes} />
@@ -142,9 +153,11 @@ function PartList({
           <h1>{chapter.title}</h1>
           <p className="q-lead ink-lead">
             {paired
-              ? extraParts.length > 1
-                ? 'Два коротких теста и полный тест по всем статьям. Конспект один.'
-                : 'Короткий тест по самому важному и полный тест по всем статьям. Конспект один.'
+              ? extraParts.length > 2
+                ? 'Три коротких теста от основы к более сложным вопросам и полный тест по всем статьям. Краткий конспект — отдельный материал.'
+                : extraParts.length > 1
+                  ? 'Два коротких теста и полный тест по всем статьям. Конспект один.'
+                  : 'Короткий тест по самому важному и полный тест по всем статьям. Конспект один.'
               : `${questionsLabel(chapter.questions.length)} разбиты на пять частей. Конспект при этом один.`}
           </p>
           <ol className="part-list">

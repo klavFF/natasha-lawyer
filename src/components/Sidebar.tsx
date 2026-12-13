@@ -43,13 +43,15 @@ function MaterialTree({
                   <button type="button" className="week-hit" onClick={() => onNotes(weekId, material.id)}>
                     <span className="week-title">{material.title}</span>
                   </button>
-                  <button
-                    type="button"
-                    className={`week-quiz ${current && view === 'quiz' ? 'is-on' : ''}`}
-                    onClick={() => onQuiz(weekId, material.id)}
-                  >
-                    Тест
-                  </button>
+                  {material.hasQuiz === false ? null : (
+                    <button
+                      type="button"
+                      className={`week-quiz ${current && view === 'quiz' ? 'is-on' : ''}`}
+                      onClick={() => onQuiz(weekId, material.id)}
+                    >
+                      Тест
+                    </button>
+                  )}
                 </li>
               )
             })}

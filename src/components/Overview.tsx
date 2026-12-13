@@ -34,9 +34,11 @@ export function Overview({ onNotes, onQuiz }: OverviewProps) {
                             <button type="button" onClick={() => onNotes(week.id, material.id)}>
                               Конспект
                             </button>
-                            <button type="button" onClick={() => onQuiz(week.id, material.id)}>
-                              Тест
-                            </button>
+                            {material.hasQuiz === false ? null : (
+                              <button type="button" onClick={() => onQuiz(week.id, material.id)}>
+                                Тест
+                              </button>
+                            )}
                           </li>
                         ))}
                       </ul>
@@ -57,9 +59,11 @@ export function Overview({ onNotes, onQuiz }: OverviewProps) {
                                 <button type="button" onClick={() => onNotes(week.id, material.id)}>
                                   Конспект
                                 </button>
-                                <button type="button" onClick={() => onQuiz(week.id, material.id)}>
-                                  Тест
-                                </button>
+                                {material.hasQuiz === false ? null : (
+                                  <button type="button" onClick={() => onQuiz(week.id, material.id)}>
+                                    Тест
+                                  </button>
+                                )}
                               </li>
                             ))}
                           </ul>

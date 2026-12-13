@@ -6,6 +6,7 @@ export type MaterialInfo = {
   title: string
   group?: string
   folded?: boolean
+  hasQuiz?: boolean
 }
 
 type Entry = {
@@ -97,6 +98,14 @@ const entries: Entry[] = [
   {
     info: { id: 'contract', weekId: 'week-04', title: 'Договор' },
     load: () => import('./contractGeneral').then((module) => module.contractGeneral),
+  },
+  {
+    info: { id: 'podryad', weekId: 'week-05', title: 'Подряд' },
+    load: () => import('./workContract').then((module) => module.workContract),
+  },
+  {
+    info: { id: 'podryad-brief', weekId: 'week-05', title: 'Подряд кратко', hasQuiz: false },
+    load: () => import('./workContractBrief').then((module) => module.workContractBrief),
   },
 ]
 
