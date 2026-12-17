@@ -107,6 +107,10 @@ const entries: Entry[] = [
     info: { id: 'podryad-brief', weekId: 'week-05', title: 'Подряд кратко', hasQuiz: false },
     load: () => import('./workContractBrief').then((module) => module.workContractBrief),
   },
+  {
+    info: { id: 'podryad-topics', weekId: 'week-05', title: 'Конспект по темам', hasQuiz: false },
+    load: () => import('./workContractTopics').then((module) => module.workContractTopics),
+  },
 ]
 
 const materials: MaterialInfo[] = entries.map((entry) => ({
